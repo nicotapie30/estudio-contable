@@ -1,0 +1,179 @@
+---
+const plans = [
+  {
+    name: 'Esencial',
+    monthly: 35000,
+    annual: 28000,
+    users: 'Freelancers · Monotributistas',
+    highlight: false,
+    features: [
+      'Declaraciones juradas mensuales',
+      'Liquidación monotributo',
+      'Atención por email y WhatsApp',
+      'Hasta 2 horas de consulta/mes',
+      'Reportes trimestrales',
+      'Alertas de vencimientos',
+    ],
+    cta: 'Comenzar',
+    ctaStyle: 'outline',
+  },
+  {
+    name: 'Profesional',
+    monthly: 65000,
+    annual: 52000,
+    users: 'PyMEs · Empresas pequeñas',
+    highlight: true,
+    badge: 'Más elegido',
+    features: [
+      'Todo lo de Esencial',
+      'Liquidación de haberes hasta 10 empleados',
+      'Estados contables anuales',
+      'Atención telefónica preferencial',
+      'Hasta 6 horas de consulta/mes',
+      'Asesoría impositiva preventiva',
+      'Representación ante organismos',
+    ],
+    cta: 'Elegir Profesional',
+    ctaStyle: 'navy',
+  },
+  {
+    name: 'Corporativo',
+    monthly: null,
+    annual: null,
+    users: 'Empresas grandes',
+    highlight: false,
+    features: [
+      'Todo lo de Profesional',
+      'Liquidación de haberes ilimitada',
+      'Auditoría contable anual',
+      'Consultoría estratégica trimestral',
+      'Atención de contador senior',
+      'Equipo dedicado',
+      'Representación ante organismos',
+      'SLA con respuesta en 4 horas',
+    ],
+    cta: 'Contactar',
+    ctaStyle: 'outline',
+  },
+];
+---
+
+<section id="planes" style="padding: 120px 24px; background: var(--surface); position: relative; overflow: hidden;">
+  <div style="max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;">
+    <div style="text-align: center; margin-bottom: 60px;">
+      <div class="animate-fade-in-up" style="display: inline-flex; align-items: center; gap: 8px; background: var(--gold-light); border: 1px solid rgba(184,134,11,0.15); border-radius: 999px; padding: 6px 16px; margin-bottom: 20px;">
+        <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--gold);"></div>
+        <span style="font-size: 12px; font-weight: 600; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--font-body);">Planes claros</span>
+      </div>
+      <h2 class="animate-fade-in-up" style="font-family: var(--font-display); font-size: clamp(34px, 4vw, 50px); font-weight: 700; color: var(--navy); margin: 0 0 16px 0; letter-spacing: -0.02em;">
+        Planes transparentes
+      </h2>
+      <p style="font-size: 18px; color: var(--muted); font-family: var(--font-body);">Precios en pesos argentinos. Sin letra chica. Sin costos ocultos. Primera consulta sin cargo.</p>
+    </div>
+
+    <div style="display: flex; justify-content: center; align-items: center; margin-bottom: 64px; font-family: var(--font-body); gap: 12px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span id="label-mensual" style="font-size: 15px; font-weight: 700; color: var(--navy); cursor: pointer; user-select: none;">Mensual</span>
+        <button id="pricing-toggle" style="width: 44px; height: 24px; border-radius: 999px; background: var(--surface-3); border: 1px solid var(--border); position: relative; cursor: pointer; padding: 0; outline: none; overflow: hidden; flex-shrink: 0;">
+          <div id="toggle-thumb" style="width: 18px; height: 18px; border-radius: 50%; background: var(--navy); position: absolute; top: 2px; left: 2px; transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);"></div>
+        </button>
+        <span id="label-anual" style="font-size: 15px; font-weight: 500; color: var(--muted); cursor: pointer; user-select: none;">Anual</span>
+      </div>
+      <span id="annual-badge" style="visibility: hidden; opacity: 0; min-width: 96px; text-align: center; background: var(--blue-light); color: var(--blue); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; transition: opacity 0.2s ease;">Ahorrás 20%</span>
+    </div>
+
+    <div id="pricing-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; max-width: 960px; margin: 0 auto;">
+      {plans.map((plan, i) => (
+        <div class="pricing-card" data-highlight={plan.highlight} style={`background: var(--surface); border: 1px solid ${plan.highlight ? 'var(--navy)' : 'var(--border)'}; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; box-shadow: ${plan.highlight ? '0 8px 40px rgba(27,43,75,0.12)' : 'var(--shadow)'}; position: relative; ${plan.highlight ? 'transform: scale(1.05); z-index: 1;' : i !== 1 ? 'min-height: 560px;' : ''}`}>
+          {plan.badge && (
+            <div style="position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 14px; border-radius: 999px; letter-spacing: 0.05em; white-space: nowrap; font-family: var(--font-body);">{plan.badge}</div>
+          )}
+          <div style="margin-bottom: 24px;">
+            <h3 style="font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--navy); margin: 0 0 8px 0;">{plan.name}</h3>
+            <div style="font-size: 13px; color: var(--muted); margin-bottom: 20px; font-family: var(--font-body);">{plan.users}</div>
+            <div style="display: flex; align-items: baseline; gap: 4px;">
+              {plan.monthly !== null ? (
+                <>
+                  <span class="price-value" data-monthly={plan.monthly} data-annual={plan.annual} style="font-family: var(--font-mono); font-size: 36px; font-weight: 700; color: var(--navy);">${plan.monthly.toLocaleString('es-AR')}</span>
+                  <span class="price-period" style="font-size: 14px; color: var(--muted);">/mes</span>
+                </>
+              ) : (
+                <span style="font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--navy);">A consultar</span>
+              )}
+            </div>
+          </div>
+
+          <ul style="list-style: none; padding: 0; margin: 0 0 32px 0; flex: 1;">
+            {plan.features.map(feature => (
+              <li style="display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--border); font-family: var(--font-body);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"/></svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+
+          <a href="#contacto" style={`text-decoration: none; text-align: center; font-size: 15px; font-weight: 700; padding: 14px 24px; border-radius: 999px; font-family: var(--font-body); ${plan.ctaStyle === 'navy' ? 'background: var(--navy); color: #fff; box-shadow: 0 2px 8px rgba(27,43,75,0.2);' : 'border: 1.5px solid var(--navy); color: var(--navy);'}`}>
+            {plan.cta}
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (max-width: 900px) {
+    #pricing-grid {
+      grid-template-columns: 1fr !important;
+      gap: 32px !important;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #annual-badge {
+      min-width: 80px !important;
+      font-size: 11px !important;
+      padding: 3px 10px !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var toggle = document.getElementById('pricing-toggle');
+    var thumb = document.getElementById('toggle-thumb');
+    var labelMensual = document.getElementById('label-mensual');
+    var labelAnual = document.getElementById('label-anual');
+    var badge = document.getElementById('annual-badge');
+    var prices = document.querySelectorAll('.price-value');
+
+    var isAnnual = false;
+
+    function setAnnual(val) {
+      isAnnual = val;
+      thumb.style.transform = isAnnual ? 'translateX(22px)' : 'translateX(0)';
+      labelMensual.style.fontWeight = isAnnual ? '500' : '700';
+      labelMensual.style.color = isAnnual ? 'var(--muted)' : 'var(--navy)';
+      labelAnual.style.fontWeight = isAnnual ? '700' : '500';
+      labelAnual.style.color = isAnnual ? 'var(--navy)' : 'var(--muted)';
+      if (isAnnual) {
+        badge.style.visibility = 'visible';
+        badge.style.opacity = '1';
+      } else {
+        badge.style.visibility = 'hidden';
+        badge.style.opacity = '0';
+      }
+      prices.forEach(function (el) {
+        var raw = isAnnual ? el.getAttribute('data-annual') : el.getAttribute('data-monthly');
+        el.textContent = '$' + Number(raw).toLocaleString('es-AR');
+      });
+    }
+
+    toggle.addEventListener('click', function () {
+      setAnnual(!isAnnual);
+    });
+
+    labelMensual.addEventListener('click', function () { setAnnual(false); });
+    labelAnual.addEventListener('click', function () { setAnnual(true); });
+  })();
+</script>

@@ -1,0 +1,182 @@
+---
+const testimonials = [
+  { name: 'Gustavo Lerner', initials: 'GL', role: 'CEO', company: 'Lerner Constructora SRL', city: 'Palermo, CABA', quote: 'Llegué a Albrecht después de 3 estudios contables que nunca me respondían. Acá tengo un contador disponible cuando lo necesito. Los balances siempre a tiempo y el equipo me avisa antes de que venza cualquier trámite.', stars: 5 },
+  { name: 'María José Ruiz', initials: 'MR', role: 'Fundadora', company: 'Ruiz Diseño UX', city: 'Córdoba Capital', quote: 'Como monotributista necesitaba algo serio pero accesible. Me armaron un plan perfecto desde el alta y me guiaron en cada recategorización. Son súper cercanos y siempre responden el mismo día.', stars: 5 },
+  { name: 'Diego Herrera', initials: 'DH', role: 'Director', company: 'Herrera Logística SA', city: 'Rosario, Santa Fe', quote: 'Manejamos 45 empleados y la liquidación de haberes era un caos antes de venir con ellos. Ahora está todo automatizado, los slip de sueldo son impecables y nunca tuvimos un problema con AFIP.', stars: 5 },
+  { name: 'Valentina Castro', initials: 'VC', role: 'Socia Gerente', company: 'Castro & Partners', city: 'Vicente López', quote: 'Nos ayudaron a constituir una SAS cuando nadie nos explicaba bien cómo hacerlo. El proceso fue mucho más simple de lo que esperaba y tuvimos la sociedad inscrita en 3 semanas.', stars: 5 },
+  { name: 'Andrés Pellegrini', initials: 'AP', role: 'CEO', company: 'Pellegrini Alimentos', city: 'Mar del Plata', quote: 'La consultoría estratégica fue un antes y un después. Me ayudaron a entender los números de mi empresa y a tomar decisiones informadas sobre precios y márgenes. La facturación subió 30% el primer año.', stars: 5 },
+  { name: 'Luciana Díaz', initials: 'LD', role: 'Diseñadora freelance', company: 'Estudio Díaz', city: 'Salta Capital', quote: 'Como freelance, el monotributo era un dolor de cabeza. Ahora tengo todo en orden, me hacen las declaraciones trimestrales y me avisan con anticipación. Pagué menos impositivo en 6 meses.', stars: 5 },
+  { name: 'Santiago Martínez', initials: 'SM', role: 'Socio', company: 'Martínez Tech SAS', city: 'Palermo, CABA', quote: 'Arranqué una SAS para mi empresa de software y el equipo de Albrecht hizo todo. Constitución, alta de impuestos, cuenta bancaria — todo en simultáneo. Excelente servicio.', stars: 5 },
+  { name: 'Carolina Vega', initials: 'CV', role: 'Directora', company: 'Vega Gastronomía', city: 'Tigre, Buenos Aires', quote: 'Tengo 3 locales de comida y 22 empleados. Liquidarles a todos era un estrés diario. Ahora Albrecht lo hace todo: sueldos, cargas sociales, declaraciones. Yo me foco en la cocina.', stars: 5 },
+  { name: 'Federico Uruguay', initials: 'FU', role: 'Fundador', company: 'Uruguay Consulting', city: 'San Miguel de Tucumán', quote: 'La primera consulta fue sin cargo y ya me resolvieron más dudas que en un año con mi contador anterior. Serio, profesional y con un trato muy humano. Los recomiendo 100%.', stars: 5 },
+];
+
+const col1 = testimonials.filter((_, i) => i % 3 === 0);
+const col2 = testimonials.filter((_, i) => i % 3 === 1);
+const col3 = testimonials.filter((_, i) => i % 3 === 2);
+---
+
+<section id="testimonios" style="padding: 120px 24px; background: var(--surface-2); overflow: hidden;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 80px;">
+      <div class="animate-fade-in-up" style="display: inline-flex; align-items: center; gap: 8px; background: var(--blue-light); border: 1px solid rgba(37,99,235,0.12); border-radius: 999px; padding: 6px 16px; margin-bottom: 20px;">
+        <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--blue);"></div>
+        <span style="font-size: 12px; font-weight: 600; color: var(--blue); letter-spacing: 0.1em; text-transform: uppercase;">Clientes reales</span>
+      </div>
+      <h2 class="timeline-view animate-fade-in-up animate-range-moderate" style="font-family: var(--font-display); font-size: clamp(34px, 4vw, 50px); font-weight: 700; color: var(--navy); margin: 0 0 16px 0; letter-spacing: -0.02em;">
+        Lo que dicen nuestros clientes
+      </h2>
+      <p style="font-size: 18px; color: var(--muted);">Empresas y profesionales de toda Argentina confían en nosotros.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start;">
+      <div class="testi-track" data-direction="up" style="height: 520px; overflow: visible; position: relative; padding: 0 4px;">
+        <div class="testi-inner" style="display: flex; flex-direction: column; gap: 16px;">
+          {[...col1, ...col1].map((t) => (
+            <div class="testi-card" style="background: var(--surface); border-radius: var(--radius); padding: 22px; flex-shrink: 0;">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0;">{t.initials}</div>
+                <div>
+                  <div style="font-size: 14px; font-weight: 600; color: var(--navy);">{t.name}</div>
+                  <div style="font-size: 12px; color: var(--muted);">{t.role} · {t.city}</div>
+                </div>
+              </div>
+              <p style="font-size: 13px; line-height: 1.65; color: var(--muted); margin: 0 0 12px 0;">"{t.quote}"</p>
+              <div style="color: var(--gold); font-size: 13px; letter-spacing: 2px;">★★★★★</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="testi-track" data-direction="down" style="height: 520px; overflow: visible; position: relative; padding: 0 4px;">
+        <div class="testi-inner" style="display: flex; flex-direction: column; gap: 16px;">
+          {[...col2, ...col2].map((t) => (
+            <div class="testi-card" style="background: var(--surface); border-radius: var(--radius); padding: 22px; flex-shrink: 0;">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0;">{t.initials}</div>
+                <div>
+                  <div style="font-size: 14px; font-weight: 600; color: var(--navy);">{t.name}</div>
+                  <div style="font-size: 12px; color: var(--muted);">{t.role} · {t.city}</div>
+                </div>
+              </div>
+              <p style="font-size: 13px; line-height: 1.65; color: var(--muted); margin: 0 0 12px 0;">"{t.quote}"</p>
+              <div style="color: var(--gold); font-size: 13px; letter-spacing: 2px;">★★★★★</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="testi-track" data-direction="up" style="height: 520px; overflow: visible; position: relative; padding: 0 4px;">
+        <div class="testi-inner" style="display: flex; flex-direction: column; gap: 16px;">
+          {[...col3, ...col3].map((t) => (
+            <div class="testi-card" style="background: var(--surface); border-radius: var(--radius); padding: 22px; flex-shrink: 0;">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0;">{t.initials}</div>
+                <div>
+                  <div style="font-size: 14px; font-weight: 600; color: var(--navy);">{t.name}</div>
+                  <div style="font-size: 12px; color: var(--muted);">{t.role} · {t.city}</div>
+                </div>
+              </div>
+              <p style="font-size: 13px; line-height: 1.65; color: var(--muted); margin: 0 0 12px 0;">"{t.quote}"</p>
+              <div style="color: var(--gold); font-size: 13px; letter-spacing: 2px;">★★★★★</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testi-track {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    cursor: default;
+  }
+
+  .testi-card {
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, border-width 0.2s ease;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .testi-card:hover {
+    box-shadow: 0 6px 24px rgba(37, 99, 235, 0.2);
+    border: 1px solid #2563EB;
+  }
+
+  .testi-track.paused .testi-inner {
+    animation-play-state: paused !important;
+  }
+
+  @keyframes scroll-up {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+  }
+
+  @keyframes scroll-down {
+    0% { transform: translateY(-50%); }
+    100% { transform: translateY(0); }
+  }
+
+  .testi-track[data-direction="up"] .testi-inner {
+    animation: scroll-up 30s linear infinite;
+  }
+
+  .testi-track[data-direction="down"] .testi-inner {
+    animation: scroll-down 30s linear infinite;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const tracks = document.querySelectorAll('.testi-track');
+    if (!tracks.length) return;
+
+    const firstInner = tracks[0].querySelector('.testi-inner') as HTMLElement;
+    if (!firstInner) return;
+
+    const gap = 16;
+    const items = firstInner.querySelectorAll('[style*="flex-shrink: 0"]') as NodeListOf<HTMLElement>;
+    const itemHeight = items.length > 0 ? items[0].offsetHeight : 100;
+    const totalHeight = (itemHeight + gap) * (items.length / 2);
+
+    const offsets: number[] = Array.from(tracks).map(() => 0);
+    const paused: boolean[] = Array.from(tracks).map(() => false);
+    let lastTime = performance.now();
+
+    tracks.forEach((track, i) => {
+      track.addEventListener('mouseenter', () => {
+        paused[i] = true;
+        track.classList.add('paused');
+      });
+      track.addEventListener('mouseleave', () => {
+        paused[i] = false;
+        track.classList.remove('paused');
+      });
+    });
+
+    function tick(now: number) {
+      const delta = (now - lastTime) / 1000;
+      lastTime = now;
+      const speed = (itemHeight + gap) / (30 * 60);
+
+      tracks.forEach((track, i) => {
+        const inner = track.querySelector('.testi-inner') as HTMLElement;
+        if (!inner) return;
+        const isDown = track.getAttribute('data-direction') === 'down';
+        if (!paused[i]) {
+          offsets[i] += speed * delta * 1000;
+          if (offsets[i] >= totalHeight) offsets[i] -= totalHeight;
+        }
+        inner.style.transform = isDown
+          ? `translateY(${-(totalHeight - offsets[i])}px)`
+          : `translateY(-${offsets[i]}px)`;
+      });
+
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  });
+</script>

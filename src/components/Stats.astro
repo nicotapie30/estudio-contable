@@ -1,0 +1,33 @@
+---
+const stats = [
+  { value: 18, suffix: '', label: 'Años de experiencia', period: 'en el mercado argentino' },
+  { value: 412, suffix: '+', label: 'Clientes activos', period: 'en toda Argentina' },
+  { value: 98, suffix: '%', label: 'Retención de clientes', period: 'año tras año' },
+  { value: 2, suffix: '', label: 'Oficinas', period: 'CABA y Córdoba Capital' },
+];
+---
+
+<section style="padding: 100px 24px; position: relative; overflow: hidden; background: var(--surface);">
+  <div style="max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;">
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;">
+      {stats.map((stat, i) => (
+        <div class={`timeline-view animate-zoom-in ar-entry-${i * 5}`} style="text-align: center; padding: 32px 16px; position: relative;">
+          {i > 0 && <div style="position: absolute; left: 0; top: 20%; bottom: 20%; width: 1px; background: var(--border);" class="stat-divider"></div>}
+          <div class="stat-count" data-target={stat.value} data-suffix={stat.suffix} style="font-family: var(--font-mono); font-size: clamp(40px, 5vw, 56px); font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 12px; letter-spacing: -0.02em;">{stat.value}{stat.suffix}</div>
+          <div style="font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px;">{stat.label}</div>
+          <div style="font-size: 13px; color: var(--muted);">{stat.period}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (max-width: 900px) {
+    div[style*="grid-template-columns: repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+    .stat-divider { display: none; }
+  }
+  @media (max-width: 500px) {
+    div[style*="grid-template-columns: repeat(4, 1fr)"] { grid-template-columns: 1fr !important; }
+  }
+</style>

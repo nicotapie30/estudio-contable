@@ -1,0 +1,32 @@
+---
+const badges = [
+  { name: 'AFIP', icon: '🏛' },
+  { name: 'ARBA', icon: '📋' },
+  { name: 'CPCE CABA', icon: '📜' },
+  { name: 'SGDL', icon: '📑' },
+  { name: 'Bcra', icon: '🏦' },
+  { name: 'ANSES', icon: '🏢' },
+  { name: 'Ministerio de Trabajo', icon: '⚖' },
+  { name: 'IGJ', icon: '📎' },
+  { name: 'CNV', icon: '📈' },
+  { name: 'DGR CABA', icon: '🏙' },
+];
+---
+
+<section style="padding: 48px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; position: relative; background: var(--surface);">
+  <div style="text-align: center; margin-bottom: 32px;">
+    <p style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);">Organismos con los que trabajamos directamente</p>
+  </div>
+  <div style="max-width: 100%; overflow: hidden; position: relative;">
+    <div class="fade-mask-x" style="overflow: hidden;">
+      <div class="marquee-track">
+        {[...badges, ...badges].map((b, i) => (
+          <div key={i} style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 10px 22px; margin-right: 12px; white-space: nowrap; flex-shrink: 0;">
+            <span style="font-size: 16px;">{b.icon}</span>
+            <span style="font-size: 14px; font-weight: 600; color: var(--muted);">{b.name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
