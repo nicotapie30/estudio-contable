@@ -1,12 +1,12 @@
 ---
 ---
 
-<section style="position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding-top: 72px;">
+<section style="position: relative; min-height: 100dvh; display: flex; align-items: center; overflow: hidden; padding-top: 64px;">
   <!-- Light gradient bg -->
   <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 80% 50% at 60% 0%, rgba(37,99,235,0.06), transparent), radial-gradient(ellipse 60% 40% at 0% 80%, rgba(184,134,11,0.04), transparent); pointer-events: none;"></div>
   <div class="grid-pattern" style="position: absolute; inset: 0; opacity: 0.5; pointer-events: none;"></div>
 
-  <div style="max-width: 1200px; margin: 0 auto; padding: 60px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; width: 100%;">
+  <div class="hero-grid" style="max-width: 1200px; margin: 0 auto; padding: 60px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; width: 100%;">
     <div>
       <div class="animate-fade-in-down duration-500" style="display: inline-flex; align-items: center; gap: 8px; background: var(--blue-light); border: 1px solid rgba(37,99,235,0.12); border-radius: 999px; padding: 6px 16px; margin-bottom: 24px;">
         <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--blue); animation: pulse-dot 2s ease-in-out infinite;"></div>
@@ -22,7 +22,7 @@
         Más de 18 años guiando empresas y profesionales en Buenos Aires. Declaraciones, liquidación de sueldos, consultoría y mucho más.
       </p>
 
-      <div class="animate-fade-in-up duration-500 delay-500" style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px;">
+      <div class="animate-fade-in-up duration-500 delay-500 hero-ctas" style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px;">
         <a href="#contacto" style="background: var(--navy); color: #fff; text-decoration: none; font-size: 16px; font-weight: 700; padding: 14px 32px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease; box-shadow: 0 4px 16px rgba(27,43,75,0.25);" onmouseover="this.style.transform='scale(1.04)'; this.style.boxShadow='0 8px 30px rgba(27,43,75,0.35)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 16px rgba(27,43,75,0.25)'">
           Comenzar hoy
           <span>→</span>
@@ -109,9 +109,12 @@
 
 <style>
   @media (max-width: 900px) {
-    section > div { grid-template-columns: 1fr !important; gap: 40px !important; }
+    .hero-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
   }
   @media (max-width: 600px) {
     #hero-card { animation: none !important; }
+    .hero-grid { padding-top: 40px !important; padding-bottom: 48px !important; }
+    .hero-ctas { flex-direction: column !important; }
+    .hero-ctas a { text-align: center !important; justify-content: center !important; }
   }
 </style>

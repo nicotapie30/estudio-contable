@@ -9,7 +9,7 @@ const faqs = [
 ];
 ---
 
-<section id="contacto" style="padding: 120px 24px; background: var(--surface);">
+<section id="contacto" class="faq-section" style="padding: 120px 24px; background: var(--surface);">
   <div style="max-width: 800px; margin: 0 auto;">
     <div style="text-align: center; margin-bottom: 64px;">
       <div class="animate-fade-in-up" style="display: inline-flex; align-items: center; gap: 8px; background: var(--gold-light); border: 1px solid rgba(184,134,11,0.15); border-radius: 999px; padding: 6px 16px; margin-bottom: 20px;">
@@ -37,13 +37,30 @@ const faqs = [
       ))}
     </div>
 
-    <div style="margin-top: 48px; padding: 32px; background: var(--blue-light); border: 1px solid rgba(37,99,235,0.1); border-radius: 16px; text-align: center;">
+    <div style="margin-top: 48px; padding: 32px 24px; background: var(--blue-light); border: 1px solid rgba(37,99,235,0.1); border-radius: 16px; text-align: center;">
       <h3 style="font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--navy); margin: 0 0 10px 0;">¿Tenés algo más específico?</h3>
       <p style="font-size: 15px; color: var(--muted); margin: 0 0 24px 0;">Escribinos y te respondemos en menos de 2 horas hábiles.</p>
-      <a href="mailto:info@albrechtyasociados.com.ar" style="display: inline-flex; align-items: center; gap: 8px; background: var(--navy); color: #fff; text-decoration: none; font-size: 15px; font-weight: 700; padding: 14px 32px; border-radius: 999px; transition: all 0.25s ease; box-shadow: 0 2px 8px rgba(27,43,75,0.2);" onmouseover="this.style.transform='scale(1.03)'; this.style.boxShadow='0 4px 16px rgba(27,43,75,0.3)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 2px 8px rgba(27,43,75,0.2)'">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        info@albrechtyasociados.com.ar
+      <a href="mailto:info@albrechtyasociados.com.ar" class="faq-email-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--navy); color: #fff; text-decoration: none; font-size: 15px; font-weight: 700; padding: 14px 24px; border-radius: 999px; transition: all 0.25s ease; box-shadow: 0 2px 8px rgba(27,43,75,0.2); max-width: 100%;" onmouseover="this.style.transform='scale(1.03)'; this.style.boxShadow='0 4px 16px rgba(27,43,75,0.3)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 2px 8px rgba(27,43,75,0.2)'">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span class="email-text">info@albrechtyasociados.com.ar</span>
       </a>
     </div>
   </div>
 </section>
+
+<style>
+  @media (max-width: 768px) {
+    .faq-section {
+      padding-top: 72px !important;
+      padding-bottom: 72px !important;
+    }
+    .faq-email-btn {
+      width: 100%;
+      font-size: 14px !important;
+    }
+    .email-text {
+      font-size: 13px;
+      word-break: break-all;
+    }
+  }
+</style>

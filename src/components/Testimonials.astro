@@ -16,7 +16,7 @@ const col2 = testimonials.filter((_, i) => i % 3 === 1);
 const col3 = testimonials.filter((_, i) => i % 3 === 2);
 ---
 
-<section id="testimonios" style="padding: 120px 24px; background: var(--surface-2); overflow: hidden;">
+<section id="testimonios" class="testi-section" style="padding: 120px 24px; background: var(--surface-2); overflow: hidden;">
   <div style="max-width: 1200px; margin: 0 auto;">
     <div style="text-align: center; margin-bottom: 80px;">
       <div class="animate-fade-in-up" style="display: inline-flex; align-items: center; gap: 8px; background: var(--blue-light); border: 1px solid rgba(37,99,235,0.12); border-radius: 999px; padding: 6px 16px; margin-bottom: 20px;">
@@ -29,7 +29,7 @@ const col3 = testimonials.filter((_, i) => i % 3 === 2);
       <p style="font-size: 18px; color: var(--muted);">Empresas y profesionales de toda Argentina confían en nosotros.</p>
     </div>
 
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start;">
+    <div class="testi-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start;">
       <div class="testi-track" data-direction="up" style="height: 520px; overflow: visible; position: relative; padding: 0 4px;">
         <div class="testi-inner" style="display: flex; flex-direction: column; gap: 16px;">
           {[...col1, ...col1].map((t) => (
@@ -125,6 +125,24 @@ const col3 = testimonials.filter((_, i) => i % 3 === 2);
 
   .testi-track[data-direction="down"] .testi-inner {
     animation: scroll-down 30s linear infinite;
+  }
+
+  @media (max-width: 768px) {
+    .testi-section {
+      padding-top: 72px !important;
+      padding-bottom: 72px !important;
+    }
+    .testi-grid {
+      grid-template-columns: 1fr !important;
+      gap: 0 !important;
+    }
+    .testi-track:nth-child(2),
+    .testi-track:nth-child(3) {
+      display: none;
+    }
+    .testi-track:nth-child(1) {
+      height: 440px !important;
+    }
   }
 </style>
 

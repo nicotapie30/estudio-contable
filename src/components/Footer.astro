@@ -113,9 +113,15 @@ const links = {
 
 <style>
   @media (max-width: 768px) {
-    div[style*="grid-template-columns: 2fr 1fr 1fr 1fr"] { grid-template-columns: 1fr 1fr !important; }
+    div[style*="grid-template-columns: 2fr 1fr 1fr 1fr"] { grid-template-columns: 1fr 1fr !important; gap: 32px !important; }
+    footer > div { padding: 56px 20px 32px !important; }
+    div[style*="grid-template-columns: 2fr 1fr 1fr 1fr"] { margin-bottom: 40px !important; }
   }
   @media (max-width: 480px) {
     div[style*="grid-template-columns: 2fr 1fr 1fr 1fr"] { grid-template-columns: 1fr !important; }
+    div[style*="justify-content: space-between"][style*="flex-wrap: wrap"] {
+      flex-direction: column !important;
+      gap: 8px !important;
+    }
   }
 </style>
