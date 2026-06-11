@@ -40,7 +40,7 @@ const faqs = [
     <div style="margin-top: 48px; padding: 32px 24px; background: var(--blue-light); border: 1px solid rgba(37,99,235,0.1); border-radius: 16px; text-align: center;">
       <h3 style="font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--navy); margin: 0 0 10px 0;">¿Tenés algo más específico?</h3>
       <p style="font-size: 15px; color: var(--muted); margin: 0 0 24px 0;">Escribinos y te respondemos en menos de 2 horas hábiles.</p>
-      <a href="mailto:info@albrechtyasociados.com.ar" class="faq-email-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--navy); color: #fff; text-decoration: none; font-size: 15px; font-weight: 700; padding: 14px 24px; border-radius: 999px; transition: all 0.25s ease; box-shadow: 0 2px 8px rgba(27,43,75,0.2); max-width: 100%;" onmouseover="this.style.transform='scale(1.03)'; this.style.boxShadow='0 4px 16px rgba(27,43,75,0.3)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 2px 8px rgba(27,43,75,0.2)'">
+      <a href="mailto:info@albrechtyasociados.com.ar" class="faq-email-btn" style="max-width: 100%;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         <span class="email-text">info@albrechtyasociados.com.ar</span>
       </a>
@@ -58,9 +58,81 @@ const faqs = [
       width: 100%;
       font-size: 14px !important;
     }
+
     .email-text {
       font-size: 13px;
       word-break: break-all;
     }
   }
+
+  .faq-email-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 24px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(27,43,75,0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .faq-email-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 16px rgba(27,43,75,0.3);
+  }
+  .faq-email-btn:active { transform: scale(0.97); }
+
+  .faq-btn {
+    transition: opacity 0.2s ease;
+  }
+  .faq-btn:hover { opacity: 0.75; }
+  .faq-btn:active { opacity: 0.55; }
+  .faq-btn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  .faq-item[data-open="true"] .faq-chevron {
+    transform: rotate(180deg);
+  }
+  .faq-item[data-open="true"] .faq-body {
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .faq-body {
+    transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 </style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const items = document.querySelectorAll<HTMLElement>('.faq-item');
+
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-btn');
+      const body = item.querySelector<HTMLElement>('.faq-body');
+      if (!btn || !body) return;
+
+      btn.addEventListener('click', () => {
+        const isOpen = item.dataset.open === 'true';
+
+        // Close all
+        items.forEach((other) => {
+          const otherBody = other.querySelector<HTMLElement>('.faq-body');
+          if (otherBody) otherBody.style.maxHeight = '0px';
+          other.dataset.open = 'false';
+        });
+
+        // Toggle current
+        if (!isOpen) {
+          body.style.maxHeight = body.scrollHeight + 'px';
+          item.dataset.open = 'true';
+        }
+      });
+    });
+  });
+</script>

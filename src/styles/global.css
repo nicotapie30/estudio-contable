@@ -86,6 +86,26 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 .marquee-track:hover { animation-play-state: paused; }
 .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
 .card-hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(37,99,235,0.2); }
+.card-hover:active { transform: translateY(-2px) scale(0.99); }
+
+/* Focus visible — universal, cubre todos los interactivos */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* Pill-shaped buttons heredan el radius correctamente, pero el 4px queda raro — override */
+.nav-cta:focus-visible,
+.hero-cta-primary:focus-visible,
+.hero-cta-secondary:focus-visible,
+.finalcta-primary:focus-visible,
+.finalcta-secondary:focus-visible,
+.faq-email-btn:focus-visible,
+.mobile-cta:focus-visible {
+  border-radius: 999px;
+}
 .gold-glow { box-shadow: 0 4px 30px rgba(184,134,11,0.12); }
 .fade-mask-x { -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
 .fade-mask-y { -webkit-mask-image: linear-gradient(180deg, transparent, black 10%, black 85%, transparent); mask-image: linear-gradient(180deg, transparent, black 10%, black 85%, transparent); }

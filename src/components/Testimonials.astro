@@ -95,14 +95,15 @@ const col3 = testimonials.filter((_, i) => i % 3 === 2);
   }
 
   .testi-card {
-    transition: box-shadow 0.2s ease, border-color 0.2s ease, border-width 0.2s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
   }
 
   .testi-card:hover {
-    box-shadow: 0 6px 24px rgba(37, 99, 235, 0.2);
-    border: 1px solid #2563EB;
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 8px 28px rgba(37, 99, 235, 0.18);
+    border-color: #2563EB;
   }
 
   .testi-track.paused .testi-inner {

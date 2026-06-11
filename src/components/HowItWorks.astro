@@ -21,9 +21,9 @@ const steps = [
 ];
 ---
 
-<section id="nosotros" class="how-section" style="padding: 120px 24px; background: var(--surface-2); position: relative; overflow: hidden;">
+<section id="nosotros" class="how-section" style="background: var(--surface-2); position: relative; overflow: hidden;">
   <div style="max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;">
-    <div class="how-header" style="text-align: center; margin-bottom: 64px;">
+    <div class="how-header" style="text-align: center;">
       <div class="animate-fade-in-up" style="display: inline-flex; align-items: center; gap: 8px; background: var(--blue-light); border: 1px solid rgba(37,99,235,0.12); border-radius: 999px; padding: 6px 16px; margin-bottom: 20px;">
         <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--blue);"></div>
         <span style="font-size: 12px; font-weight: 600; color: var(--blue); letter-spacing: 0.1em; text-transform: uppercase;">Cómo trabajamos</span>
@@ -34,151 +34,82 @@ const steps = [
       <p style="font-size: 18px; color: var(--muted);">Tres pasos. Sin compromiso. Sin letra chica.</p>
     </div>
 
-    <div class="timeline-container">
-      <div class="timeline-track">
-        <div class="timeline-line"></div>
-        <div class="timeline-progress"></div>
-      </div>
-
-      <div class="steps-wrapper">
-        {steps.map((step, i) => (
-          <div class="step-item" data-step={i}>
-            <div class="step-card">
-              <div class="step-icon">
-                <Fragment set:html={step.icon} />
-              </div>
-              <div class="step-num">{step.num}</div>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
+    <div class="steps-wrapper">
+      {steps.map((step, i) => (
+        <div class="step-item" data-step={i}>
+          <!-- Columna izquierda: ícono + línea -->
+          <div class="step-left">
+            <div class="step-icon">
+              <Fragment set:html={step.icon} />
             </div>
+            {i < steps.length - 1 && (
+              <div class="step-connector">
+                <div class="step-connector-fill"></div>
+              </div>
+            )}
           </div>
-        ))}
-      </div>
+
+          <!-- Columna derecha: card -->
+          <div class="step-card">
+            <div class="step-num">{step.num}</div>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </div>
+        </div>
+      ))}
     </div>
   </div>
 </section>
 
 <style>
   .how-section {
-    min-height: 80vh;
+    padding: 120px 24px;
+  }
+
+  .how-header {
+    margin-bottom: 64px;
   }
 
   @media (max-width: 768px) {
     .how-section {
-      min-height: unset;
-      padding-top: 72px !important;
-      padding-bottom: 72px !important;
+      padding-top: 72px;
+      padding-bottom: 72px;
     }
     .how-header {
-      margin-bottom: 40px !important;
+      margin-bottom: 40px;
     }
-  }
-
-  .timeline-container {
-    position: relative;
-  }
-
-  .timeline-track {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 80%;
-    max-width: 900px;
-    height: 4px;
-    background: var(--surface-3);
-    border-radius: 2px;
-    display: none;
-    z-index: 0;
-  }
-
-  @media (min-width: 768px) {
-    .timeline-track {
-      display: block;
-    }
-  }
-
-  .timeline-progress {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0%;
-    height: 50%;
-    background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 50%, var(--gold) 100%);
-    border-radius: 2px;
-    box-shadow: 0 0 12px rgba(37, 99, 235, 0.4);
   }
 
   .steps-wrapper {
     display: flex;
     flex-direction: column;
     gap: 0;
-    position: relative;
-  }
-
-  @media (min-width: 768px) {
-    .steps-wrapper {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding-top: 60px;
-    }
+    max-width: 720px;
+    margin: 0 auto;
   }
 
   .step-item {
-    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 28px;
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .step-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Columna izquierda */
+  .step-left {
     display: flex;
     flex-direction: column;
     align-items: center;
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-    flex: 1;
+    flex-shrink: 0;
+    width: 64px;
   }
-
-  .step-item.active {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .step-item.passed {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .step-card {
-    background: var(--surface);
-    border-radius: var(--radius);
-    padding: 32px;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    max-width: 340px;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-    margin-top: 24px;
-    z-index: 1;
-  }
-
-  .step-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.03) 0%, rgba(184, 134, 11, 0.03) 100%);
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    border-radius: inherit;
-  }
-
-  .step-card:hover {
-    transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 16px 48px rgba(27, 43, 75, 0.12), 0 0 0 1px rgba(37, 99, 235, 0.15);
-    border-color: rgba(37, 99, 235, 0.2);
-  }
-
-  .step-card:hover::before { opacity: 1; }
 
   .step-icon {
     width: 64px;
@@ -188,34 +119,82 @@ const steps = [
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 20px;
     color: #fff;
-    box-shadow: 0 8px 24px rgba(27, 43, 75, 0.2);
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, background 0.35s ease;
+    box-shadow: 0 8px 24px rgba(27,43,75,0.2);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease, box-shadow 0.35s ease;
   }
 
-  .step-card:hover .step-icon {
+  .step-item:hover .step-icon {
     transform: scale(1.1) rotate(3deg);
-    box-shadow: 0 12px 32px rgba(27, 43, 75, 0.3);
     background: var(--blue);
+    box-shadow: 0 12px 32px rgba(27,43,75,0.3);
   }
+
+  /* Línea conectora vertical */
+  .step-connector {
+    flex: 1;
+    width: 2px;
+    background: var(--surface-3);
+    margin: 6px 0;
+    border-radius: 2px;
+    overflow: hidden;
+    min-height: 40px;
+  }
+
+  .step-connector-fill {
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(180deg, var(--navy), var(--blue));
+    border-radius: 2px;
+    transform-origin: top;
+  }
+
+  /* Card derecha */
+  .step-card {
+    flex: 1;
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .step-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(37,99,235,0.03), rgba(184,134,11,0.03));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: inherit;
+  }
+
+  .step-item:hover .step-card {
+    transform: translateX(6px);
+    box-shadow: 0 12px 40px rgba(27,43,75,0.1), 0 0 0 1px rgba(37,99,235,0.15);
+    border-color: rgba(37,99,235,0.2);
+  }
+
+  .step-item:hover .step-card::before { opacity: 1; }
 
   .step-num {
     font-family: var(--font-mono);
-    font-size: 48px;
+    font-size: 52px;
     font-weight: 700;
     color: var(--navy);
-    opacity: 0.08;
+    opacity: 0.07;
     position: absolute;
-    top: 12px;
-    right: 20px;
+    top: 10px;
+    right: 16px;
     line-height: 1;
-    transition: opacity 0.35s ease, color 0.35s ease;
-  }
-
-  .step-item.active .step-num {
-    opacity: 0.15;
-    color: var(--blue);
+    user-select: none;
   }
 
   .step-card h3 {
@@ -223,11 +202,11 @@ const steps = [
     font-size: 22px;
     font-weight: 600;
     color: var(--navy);
-    margin: 0 0 12px 0;
-    transition: color 0.35s ease;
+    margin: 0 0 10px 0;
+    transition: color 0.3s ease;
   }
 
-  .step-card:hover h3 { color: var(--blue); }
+  .step-item:hover .step-card h3 { color: var(--blue); }
 
   .step-card p {
     font-size: 15px;
@@ -245,45 +224,47 @@ const steps = [
 
   document.addEventListener('DOMContentLoaded', () => {
     const section = document.querySelector('#nosotros');
-    const progress = document.querySelector('.timeline-progress');
     const stepItems = gsap.utils.toArray<HTMLElement>('.step-item');
+    const connectorFills = gsap.utils.toArray<HTMLElement>('.step-connector-fill');
 
-    if (!section || !progress || stepItems.length === 0) return;
+    if (!section || stepItems.length === 0) return;
 
-    gsap.set(stepItems, { opacity: 0, y: 40 });
-    gsap.set('.timeline-progress', { width: '0%' });
+    gsap.set(stepItems, { opacity: 0, x: -24 });
+    gsap.set(connectorFills, { height: '0%' });
 
     ScrollTrigger.create({
       trigger: section,
-      start: 'top 70%',
+      start: 'top 90%',
       onEnter: () => {
         const tl = gsap.timeline();
+
         stepItems.forEach((item, i) => {
-          const progressWidth = ((i + 1) / stepItems.length) * 100;
           tl.to(item, {
             opacity: 1,
-            y: 0,
-            duration: 0.4,
-            ease: 'back.out(1.2)'
-          }, i * 0.35)
-          .to('.timeline-progress', {
-            width: `${progressWidth}%`,
-            duration: 0.6,
-            ease: 'power2.out'
-          }, i * 0.35 + 0.25);
+            x: 0,
+            duration: 0.45,
+            ease: 'power2.out',
+          }, i * 0.3);
+
+          if (connectorFills[i]) {
+            tl.to(connectorFills[i], {
+              height: '100%',
+              duration: 0.5,
+              ease: 'power2.inOut',
+            }, i * 0.3 + 0.3);
+          }
         });
       },
-      onLeaveBack: () => {}
     });
 
     gsap.from('.how-header', {
       opacity: 0,
-      y: 40,
-      duration: 1,
+      y: 30,
+      duration: 0.8,
       scrollTrigger: {
         trigger: section,
-        start: 'top 80%',
-        toggleActions: 'play none none'
+        start: 'top 95%',
+        toggleActions: 'play none none none',
       }
     });
   });

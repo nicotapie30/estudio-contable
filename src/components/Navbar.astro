@@ -14,11 +14,11 @@
     </a>
 
     <div class="nav-links" style="display: flex; align-items: center; gap: 32px;">
-      <a href="#servicios" style="color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.2s ease;" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--muted)'">Servicios</a>
-      <a href="#nosotros" style="color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.2s ease;" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--muted)'">Nosotros</a>
-      <a href="#testimonios" style="color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.2s ease;" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--muted)'">Clientes</a>
-      <a href="#planes" style="color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.2s ease;" onmouseover="this.style.color='var(--navy)'" onmouseout="this.style.color='var(--muted)'">Planes</a>
-      <a href="#contacto" style="background: var(--navy); color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 24px; border-radius: 999px; transition: all 0.25s ease; white-space: nowrap; box-shadow: 0 2px 8px rgba(27,43,75,0.2);" onmouseover="this.style.background='var(--blue)'; this.style.boxShadow='0 4px 16px rgba(37,99,235,0.3)'" onmouseout="this.style.background='var(--navy)'; this.style.boxShadow='0 2px 8px rgba(27,43,75,0.2)'">Consulta gratuita</a>
+      <a href="#servicios" class="nav-link">Servicios</a>
+      <a href="#nosotros" class="nav-link">Nosotros</a>
+      <a href="#testimonios" class="nav-link">Clientes</a>
+      <a href="#planes" class="nav-link">Planes</a>
+      <a href="#contacto" class="nav-cta">Consulta gratuita</a>
     </div>
 
     <!-- Hamburger button — mobile only -->
@@ -91,6 +91,33 @@
 </script>
 
 <style>
+  .nav-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+  .nav-link:hover { color: var(--navy); }
+
+  .nav-cta {
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(27,43,75,0.2);
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+  }
+  .nav-cta:hover {
+    background: var(--blue);
+    box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+  }
+  .nav-cta:active { transform: scale(0.96); }
+
   .hamburger-btn {
     display: none;
     align-items: center;
@@ -106,6 +133,7 @@
     min-height: 44px;
   }
   .hamburger-btn:hover { background: var(--surface-2); }
+  .hamburger-btn:active { transform: scale(0.9); }
 
   .mobile-menu {
     display: none;
@@ -122,11 +150,13 @@
     box-shadow: 0 8px 32px rgba(0,0,0,0.08);
     transform: translateY(-8px);
     opacity: 0;
+    pointer-events: none;
     transition: transform 0.25s ease, opacity 0.25s ease;
   }
   .mobile-menu.open {
     transform: translateY(0);
     opacity: 1;
+    pointer-events: auto;
   }
 
   .mobile-link {
@@ -162,6 +192,7 @@
     min-height: 52px;
   }
   .mobile-cta:hover { background: var(--blue); }
+  .mobile-cta:active { transform: scale(0.97); }
 
   @media (max-width: 768px) {
     .nav-links { display: none !important; }

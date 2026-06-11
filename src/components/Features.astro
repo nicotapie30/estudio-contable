@@ -114,11 +114,35 @@ const services = [
     box-shadow: var(--shadow);
   }
 
+  /* Accent line top — aparece en hover */
+  .services-card:not(.services-card--main)::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--navy));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .services-card:not(.services-card--main):hover::after {
+    transform: scaleX(1);
+  }
+
+  .services-card:not(.services-card--main):hover .services-title {
+    color: var(--blue);
+    transition: color 0.25s ease;
+  }
+
   .services-card--main {
     background: linear-gradient(135deg, var(--navy), #243b63);
     border-color: transparent;
     box-shadow: none;
     padding: 36px;
+  }
+
+  .services-card--main:hover {
+    box-shadow: 0 12px 40px rgba(27,43,75,0.25);
   }
 
   .services-badge {
@@ -145,6 +169,24 @@ const services = [
     justify-content: center;
     margin-bottom: 20px;
     color: var(--blue);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+  }
+
+  .services-card:hover .services-icon {
+    transform: scale(1.15) rotate(-8deg);
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .services-card--main .services-icon {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  .services-card--main:hover .services-icon {
+    transform: scale(1.15) rotate(-8deg);
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
   }
 
   .services-icon--main {

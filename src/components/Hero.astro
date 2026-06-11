@@ -23,11 +23,11 @@
       </p>
 
       <div class="animate-fade-in-up duration-500 delay-500 hero-ctas" style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px;">
-        <a href="#contacto" style="background: var(--navy); color: #fff; text-decoration: none; font-size: 16px; font-weight: 700; padding: 14px 32px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease; box-shadow: 0 4px 16px rgba(27,43,75,0.25);" onmouseover="this.style.transform='scale(1.04)'; this.style.boxShadow='0 8px 30px rgba(27,43,75,0.35)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 16px rgba(27,43,75,0.25)'">
+        <a href="#contacto" class="hero-cta-primary">
           Comenzar hoy
           <span>→</span>
         </a>
-        <a href="#servicios" style="border: 1.5px solid var(--navy); color: var(--navy); text-decoration: none; font-size: 16px; font-weight: 600; padding: 14px 28px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.25s ease;" onmouseover="this.style.background='var(--navy)'; this.style.color='#fff'" onmouseout="this.style.background='transparent'; this.style.color='var(--navy)'">
+        <a href="#servicios" class="hero-cta-secondary">
           Nuestros servicios
         </a>
       </div>
@@ -100,7 +100,7 @@
         </div>
       </div>
 
-      <a href="#contacto" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--navy); color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; padding: 14px; border-radius: 12px; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(27,43,75,0.2);" onmouseover="this.style.transform='scale(1.02)'; this.style.boxShadow='0 4px 16px rgba(27,43,75,0.3)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 2px 8px rgba(27,43,75,0.2)'">
+      <a href="#contacto" class="hero-card-btn">
         Solicitar consulta gratuita →
       </a>
     </div>
@@ -108,6 +108,68 @@
 </section>
 
 <style>
+  .hero-cta-primary {
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(27,43,75,0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .hero-cta-primary:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 30px rgba(27,43,75,0.35);
+  }
+  .hero-cta-primary:active { transform: scale(0.97); }
+
+  .hero-cta-secondary {
+    border: 1.5px solid var(--navy);
+    color: var(--navy);
+    background: transparent;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .hero-cta-secondary:hover {
+    background: var(--navy);
+    color: #fff;
+  }
+  .hero-cta-secondary:active { transform: scale(0.97); }
+
+  .hero-card-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 14px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(27,43,75,0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hero-card-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 16px rgba(27,43,75,0.3);
+  }
+  .hero-card-btn:active { transform: scale(0.97); }
+
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
   }
